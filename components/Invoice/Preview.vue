@@ -5,7 +5,7 @@
         </div>
 
         <div ref="invoiceRef" id="invoice"
-            class="invoice w-full max-w-[210mm] aspect-[1/1.414] bg-white shadow-lg border p-[5%] min-[210mm]:p-[50px] mx-auto text-black invoice-font flex flex-col gap-5 justify-between">
+            class="invoice w-full max-w-[210mm] aspect-[1/1.414]  shadow-lg border p-[5%] min-[210mm]:p-[50px] mx-auto text-black invoice-font flex flex-col gap-5 justify-between">
 
             <!-- top -->
             <div class="">
@@ -216,6 +216,22 @@ const currency = formStore.form.invoiceDetails.currency
 
 // Reference to the invoice section
 const invoiceRef = ref<HTMLElement | null>(null);
+
+const printInvoice = async () => {
+    if (import.meta.server) return; // Prevents execution on the server
+
+    console.log('shiiiiiiittttt')
+
+    await nextTick(); // Ensures DOM updates are done before PDF generation
+
+    // @ts-expect-error bypasstypescript
+    const html2pdf = (await import("html2pdf.js")).default;
+
+    const element = document.getElementById("invoice");
+
+    const worker = html2pdf().from(element).save();
+    console.log(worker)
+};
 
 
 </script>
