@@ -217,25 +217,14 @@ const currency = formStore.form.invoiceDetails.currency
 // Reference to the invoice section
 const invoiceRef = ref<HTMLElement | null>(null);
 
-const printInvoice = () => {
-    if (!invoiceRef.value) return;
 
-    const printContent = invoiceRef.value.innerHTML;
-    const newWindow = window.open("", "_blank");
+</script>
 
-    if (newWindow) {
-        newWindow.document.open();
-        newWindow.document.write(`
-      <html>
-      <head>
-        <title>Invoice</title>
-        <style>
-          @page { margin: 0; } /* Removes headers & footers */
-          body { font-family: Arial, sans-serif; padding: 20px; }
-          /* Invoice Container */
+<style scoped>
 .invoice {
     width: 100%;
-    max-width: 793.7px; /* 210mm in pixels */
+    max-width: 793.7px;
+    /* 210mm in pixels */
     aspect-ratio: 1 / 1.414;
     background-color: white;
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
@@ -261,12 +250,15 @@ const printInvoice = () => {
     display: flex;
     justify-content: space-between;
 }
+
 .company-info div {
     width: 45%;
 }
+
 .company-logo {
     width: 30%;
 }
+
 .company-logo img {
     width: 100%;
     height: auto;
@@ -279,7 +271,8 @@ const printInvoice = () => {
     margin: 20px 0;
     font-weight: bold;
     font-size: clamp(16px, 4vw, 80px);
-    color: #1e40af; /* Adjust color as needed */
+    color: #1e40af;
+    /* Adjust color as needed */
     text-transform: uppercase;
     letter-spacing: 3px;
 }
@@ -298,6 +291,7 @@ const printInvoice = () => {
     gap: 16px;
     margin: 20px 0;
 }
+
 .details-container div {
     width: 45%;
 }
@@ -309,7 +303,8 @@ table {
     font-size: 14px;
 }
 
-th, td {
+th,
+td {
     padding: 8px;
     text-align: left;
     border-bottom: 1px solid #e5e7eb;
@@ -332,15 +327,18 @@ tr:nth-child(odd) {
     border-top: 2px solid #1e40af;
     padding-top: 10px;
 }
+
 .totals-container div {
     width: 40%;
 }
+
 .totals-container p {
     display: flex;
     justify-content: space-between;
     padding: 8px 0;
     border-bottom: 1px solid #1e40af;
 }
+
 .totals-container .total {
     background-color: #eef2ff;
     color: #1e40af;
@@ -352,52 +350,14 @@ tr:nth-child(odd) {
     display: flex;
     justify-content: flex-start;
 }
+
 .terms-notes div {
     width: 40%;
 }
+
 .terms-notes p {
     margin-bottom: 8px;
     font-weight: bold;
     color: #1e40af;
-}
-
-        </style>
-      </head>
-      <body>
-        ${printContent}
-      </body>
-      </html>
-    `);
-        newWindow.document.close();
-
-        // Ensure the content loads before printing
-        newWindow.onload = () => {
-            setTimeout(() => {
-                newWindow.print();
-                newWindow.onafterprint = () => newWindow.close();
-            }, 5000);
-        };
-    }
-};
-</script>
-
-<style scoped>
-@media print {
-    body * {
-        visibility: hidden;
-
-    }
-
-    #invoice-container,
-    #invoice-container * {
-        visibility: visible;
-    }
-
-    #invoice-container {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-    }
 }
 </style>
