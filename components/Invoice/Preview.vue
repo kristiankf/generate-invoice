@@ -11,7 +11,7 @@
         </div>
 
         <div ref="invoiceRef" id="invoice"
-            class="invoice w-full max-w-[210mm] aspect-[1/1.414] bg-white shadow-lg border p-[5%] min-[210mm]:p-[50px] mx-auto text-black invoice-font flex flex-col gap-5 justify-between">
+            class="invoice w-full max-w-[210mm] aspect-[1/1.414]  shadow-lg border p-[5%] min-[210mm]:p-[50px] mx-auto  invoice-font flex flex-col gap-5 justify-between">
 
             <!-- top -->
             <div class="">
@@ -44,7 +44,7 @@
                 <!-- Invoice title -->
                 <div class="flex justify-end my-3 min-[210mm]:my-5">
                     <p
-                        class="uppercase font-bold  text-[clamp(16px,4vw,80px)] min-[210mm]:text-[35px] text-info-800 tracking-widest">
+                        class="uppercase font-bold  text-[clamp(16px,4vw,80px)] min-[210mm]:text-[35px] text-color-darkblue tracking-widest">
                         Invoice
                     </p>
                 </div>
@@ -53,7 +53,7 @@
                 <div class="justify-between gap-4 flex my-3 min-[210mm]:my-6">
                     <!-- customer info -->
                     <div class="w-[45%]">
-                        <p class="  text-info-800 font-bold">
+                        <p class="  text-color-darkblue font-bold">
                             Bill To
                         </p>
                         <!-- client name -->
@@ -86,7 +86,7 @@
                                 <!-- invoice number -->
                                 <tr class="">
                                     <td class="pb-1 min-[210mm]:pb-2 text-right"><span
-                                            class="font-bold text-info-800">Invoice
+                                            class="font-bold text-color-darkblue">Invoice
                                             #</span>
                                     </td>
                                     <td class="pb-1 min-[210mm]:pb-2  pl-4 min-[210mm]:pl-5 text-right"><span
@@ -96,7 +96,7 @@
                                 <!-- invoice date -->
                                 <tr>
                                     <td class="pb-1 min-[210mm]:pb-2  text-right"><span
-                                            class="font-bold text-info-800">Invoice
+                                            class="font-bold text-color-darkblue">Invoice
                                             Date</span></td>
                                     <td class="pb-1 min-[210mm]:pb-2  text-right pl-4 min-[210mm]:pl-5"><span
                                             class="">{{
@@ -107,7 +107,7 @@
                                 <!-- Due date -->
                                 <tr>
                                     <td class="pb-1 min-[210mm]:pb-2  text-right"><span
-                                            class="font-bold text-info-800">Due
+                                            class="font-bold text-color-darkblue">Due
                                             Date</span></td>
                                     <td class="pb-1 min-[210mm]:pb-2  text-right pl-4 min-[210mm]:pl-5"><span
                                             class="">{{
@@ -117,7 +117,7 @@
                                 <!-- tax number -->
                                 <tr v-if="formStore.form.sellerDetails.taxId">
                                     <td class="pb-1 min-[210mm]:pb-2  text-right"><span
-                                            class="font-bold text-info-800">Tax
+                                            class="font-bold text-color-darkblue">Tax
                                             Number</span></td>
                                     <td class="pb-1 min-[210mm]:pb-2  text-right pl-2 min-[210mm]:pl-5"><span
                                             class="">{{
@@ -132,7 +132,7 @@
                 <!-- Table Data -->
                 <table class="w-full invoice-font-small">
                     <thead>
-                        <tr class="font-bold bg-info-900 text-white border-b border-info-900">
+                        <tr class="font-bold backgroud-color-darkblue text-color-white border-b border-color-darkblue">
                             <th class="text-center p-1 min-[210mm]:p-2">QTY</th>
                             <th class="text-left p-1 min-[210mm]:p-2">Description</th>
                             <th class="text-right p-1 min-[210mm]:p-2 text-nowrap">Unit Price</th>
@@ -140,8 +140,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="item in formStore.form.itemDetails.items" :key="item.id"
-                            class="odd:bg-gray-100 even:bg-white">
+                        <tr v-for="item in formStore.form.itemDetails.items" :key="item.id" class="row-bg">
                             <td class="text-center p-1 min-[210mm]:p-2">{{ item.quantity }}</td>
                             <td class="text-left p-1 min-[210mm]:p-2 font-medium">{{ item.description }}</td>
                             <td class="text-right p-1 min-[210mm]:p-2">{{ item.unitPrice }}</td>
@@ -154,35 +153,40 @@
                 </table>
 
                 <!-- totals -->
-                <div class="flex justify-end border-t border-info-900 invoice-font-small">
+                <div class="flex justify-end border-t border-color-darkblue invoice-font-small">
                     <div class="w-[40%]">
-                        <p class="flex justify-between p-0.5 min-[210mm]:p-1 border-b border-gray-300">
-                            <span class="font-medium">Subtotal</span>
-                            <span>{{ currency }}{{ formStore.form.itemDetails.totals.subTotal?.toFixed(2) }}</span>
+                        <p class="flex justify-between p-0.5 min-[210mm]:p-1 border-b border-color-gray">
+                            <span class="font-medium text-color-black">Subtotal</span>
+                            <span class="text-color-black">{{ currency }}{{
+                                formStore.form.itemDetails.totals.subTotal?.toFixed(2) }}</span>
                         </p>
                         <p v-if="formStore.form.itemDetails.totals.discount"
-                            class="flex justify-between p-0.5 min-[210mm]:p-1 border-b border-gray-300">
-                            <span class="font-medium">Discount</span>
-                            <span>{{ currency }}{{ formStore.form.itemDetails.totals.discount.toFixed(2) }}</span>
+                            class="flex justify-between p-0.5 min-[210mm]:p-1 border-b border-color-gray">
+                            <span class="font-medium text-color-black">Discount</span>
+                            <span class="text-color-black">{{ currency }}{{
+                                formStore.form.itemDetails.totals.discount.toFixed(2) }}</span>
                         </p>
                         <template v-if="formStore.form.itemDetails.totals.charges">
                             <p v-for="charge in formStore.form.itemDetails.charges" :key="charge.id"
-                                class="flex justify-between p-0.5 min-[210mm]:p-1 border-b border-gray-300">
+                                class="flex justify-between p-0.5 min-[210mm]:p-1 border-b border-color-gray">
                                 <template v-if="charge.chargeValue">
-                                    <span class="font-medium">{{ charge.name }} <span v-if="charge.type === 'rate'">({{
-                                        charge.chargeValue
+                                    <span class="font-medium text-color-black">{{ charge.name }} <span
+                                            v-if="charge.type === 'rate'">({{
+                                                charge.chargeValue
                                             }}%)</span></span>
-                                    <span>{{ currency }}
-                                        <span v-if="charge.type === 'rate'">{{ (charge.chargeValue! *
-                                            formStore.form.itemDetails.totals.subTotal!) / 100 }}</span>
-                                        <span v-if="charge.type === 'value'" class="">{{ charge.chargeValue.toFixed(2)
-                                        }}</span>
+                                    <span class="text-color-black">{{ currency }}
+                                        <span class="text-color-black" v-if="charge.type === 'rate'">{{
+                                            (charge.chargeValue! *
+                                                formStore.form.itemDetails.totals.subTotal!) / 100 }}</span>
+                                        <span class="text-color-black" v-if="charge.type === 'value'">{{
+                                            charge.chargeValue.toFixed(2)
+                                            }}</span>
                                     </span>
                                 </template>
                             </p>
                         </template>
                         <p
-                            class="bg-info-50 flex justify-between p-0.5 min-[210mm]:p-1 border-b border-info-900 text-info-900">
+                            class="backgroud-color-lightblue flex justify-between p-0.5 min-[210mm]:p-1 border-b border-color-darkblue text-color-darkblue">
                             <span class="font-bold">Total</span>
                             <span>{{ currency }}{{ formStore.form.itemDetails.totals.grandTotal?.toFixed(2) }}</span>
                         </p>
@@ -194,7 +198,7 @@
             <div v-if="formStore.form.invoiceDetails.paymentTerms || formStore.form.invoiceDetails.notes"
                 class="flex justify-start pb-20">
                 <div class="w-[40%]">
-                    <p class="text-info-900 font-bold invoice-font mb-0.5 min-[210mm]:mb-1">Terms and Notes</p>
+                    <p class="text-color-darkblue font-bold invoice-font mb-0.5 min-[210mm]:mb-1">Terms and Notes</p>
                     <div class="invoice-font-small">
                         <p v-if="formStore.form.invoiceDetails.paymentTerms" class="mb-0.5 min-[210mm]:mb-1">
                             {{ formStore.form.invoiceDetails.paymentTerms }}</p>
@@ -254,32 +258,52 @@ const printInvoice = async () => {
 </script>
 
 <style scoped>
-@media print {
-    body {
-        background-color: black;
-        visibility: visible;
-    }
+.invoice {
+    background-color: white;
+    color: black;
+}
 
-    body * {
-        visibility: hidden;
-    }
+.text-color-darkblue {
+    color: rgb(0, 0, 92)
+}
 
-    #invoice-container,
-    #invoice-container * {
-        visibility: visible;
-    }
+.backgroud-color-darkblue {
+    background-color: rgb(0, 0, 92)
+}
 
-    #invoice-container {
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-    }
+.backgroud-color-lightblue {
+    background-color: rgb(228, 231, 244)
+}
 
-    #invoice-container {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
-    }
+.border-color-darkblue {
+    color: rgb(0, 0, 92)
+}
+
+.border-color-gray {
+    color: rgb(229, 230, 232);
+}
+
+.text-color-white {
+    color: white
+}
+
+.backgroud-color-grey {
+    background-color: rgb(238, 239, 239);
+}
+
+.backgroud-color-white {
+    background-color: white;
+}
+
+.row-bg:nth-child(even) {
+    background-color: white;
+}
+
+.row-bg:nth-child(odd) {
+    background-color: rgb(229, 230, 232);
+}
+
+.text-color-black {
+    color: black !important;
 }
 </style>
