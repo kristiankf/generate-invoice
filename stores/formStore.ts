@@ -94,6 +94,6 @@ export const useFormStore = defineStore(
     }
 
     return { form, formComplete, $reset };
-  }
-  //   { persist: true }
+  },
+  { persist: true }
 );

@@ -10,7 +10,7 @@
             Here is a preview of how your invoice will look like
         </div>
 
-        <div ref="invoiceRef" id="invoice-container"
+        <div ref="invoiceRef" id="invoice"
             class="invoice w-full max-w-[210mm] aspect-[1/1.414] bg-white shadow-lg border p-[5%] min-[210mm]:p-[50px] mx-auto text-black invoice-font flex flex-col gap-5 justify-between">
 
             <!-- top -->
@@ -156,18 +156,18 @@
                 <!-- totals -->
                 <div class="flex justify-end border-t border-info-900 invoice-font-small">
                     <div class="w-[40%]">
-                        <p class="flex justify-between p-0.5 min-[210mm]:p-1 border-b border-info-900">
+                        <p class="flex justify-between p-0.5 min-[210mm]:p-1 border-b border-gray-300">
                             <span class="font-medium">Subtotal</span>
-                            <span>{{ currency }}{{ formStore.form.itemDetails.totals.subTotal }}</span>
+                            <span>{{ currency }}{{ formStore.form.itemDetails.totals.subTotal?.toFixed(2) }}</span>
                         </p>
                         <p v-if="formStore.form.itemDetails.totals.discount"
-                            class="flex justify-between p-0.5 min-[210mm]:p-1 border-b border-info-900">
+                            class="flex justify-between p-0.5 min-[210mm]:p-1 border-b border-gray-300">
                             <span class="font-medium">Discount</span>
-                            <span>{{ currency }}{{ formStore.form.itemDetails.totals.discount }}</span>
+                            <span>{{ currency }}{{ formStore.form.itemDetails.totals.discount.toFixed(2) }}</span>
                         </p>
                         <template v-if="formStore.form.itemDetails.totals.charges">
                             <p v-for="charge in formStore.form.itemDetails.charges" :key="charge.id"
-                                class="flex justify-between p-0.5 min-[210mm]:p-1 border-b border-info-900">
+                                class="flex justify-between p-0.5 min-[210mm]:p-1 border-b border-gray-300">
                                 <template v-if="charge.chargeValue">
                                     <span class="font-medium">{{ charge.name }} <span v-if="charge.type === 'rate'">({{
                                         charge.chargeValue
@@ -175,7 +175,8 @@
                                     <span>{{ currency }}
                                         <span v-if="charge.type === 'rate'">{{ (charge.chargeValue! *
                                             formStore.form.itemDetails.totals.subTotal!) / 100 }}</span>
-                                        <span v-if="charge.type === 'value'" class="">{{ charge.chargeValue }}</span>
+                                        <span v-if="charge.type === 'value'" class="">{{ charge.chargeValue.toFixed(2)
+                                        }}</span>
                                     </span>
                                 </template>
                             </p>
@@ -183,7 +184,7 @@
                         <p
                             class="bg-info-50 flex justify-between p-0.5 min-[210mm]:p-1 border-b border-info-900 text-info-900">
                             <span class="font-bold">Total</span>
-                            <span>{{ currency }}{{ formStore.form.itemDetails.totals.grandTotal }}</span>
+                            <span>{{ currency }}{{ formStore.form.itemDetails.totals.grandTotal?.toFixed(2) }}</span>
                         </p>
                     </div>
                 </div>
@@ -209,49 +210,6 @@
                 Save
                 Invoice
             </UButton>
-            <!-- <UModal title="Note!">
-                
-
-                <template #body>
-                    <div class="text-xs md:text-sm space-y-3">
-                        <p class=" align-baseline">
-                            <UIcon name="ic:round-warning" class="text-xl text-warning-500 relative top-1" />
-
-                            <span>Your browser might have
-                                <span class="font-bold text-info-800"> background graphics </span>
-                                disabled. Enable this setting to get
-                                background colors. </span>
-                            <span class=" italic">Look for background graphics on your print preview modal settings and
-                                check it
-                                .</span>
-                        </p>
-                        <p class=" align-baseline">
-                            <UIcon name="ic:round-warning" class="text-xl text-warning-500 relative top-1" />
-
-                            <span>Your browser might have
-                                <span class="font-bold text-info-800"> headers and footers </span>(which displays some
-                                unwanted info) setting enabled. Remove this if not
-                                needed. </span>
-                            <span class=" italic">Look for header and footer option on your print preview modal and
-                                uncheck it.</span>
-                        </p>
-
-                        <p class=" font-semibold">
-
-                            <span>Use desktop for best experience</span>
-                        </p>
-
-                        <div class="flex justify-center items-center !mt-6">
-                            <UButton size="sm" leading-icon="material-symbols:download-rounded" color="neutral"
-                                @click="printInvoice">
-                                Proceed to Save Invoice
-                            </UButton>
-                        </div>
-
-                    </div>
-                </template>
-            </UModal> -->
-
         </div>
 
     </div>
@@ -259,6 +217,8 @@
 
 <script setup lang="ts">
 import dayjs from 'dayjs';
+
+// import html2pdf from 'html2pdf.js'
 
 // import html2pdf from "html2pdf"
 
@@ -269,28 +229,28 @@ const currency = formStore.form.invoiceDetails.currency
 const invoiceRef = ref<HTMLElement | null>(null);
 const openThanks = ref(false)
 
-const printInvoice = () => {
-    if (!invoiceRef.value) return;
+// const printInvoice = () => {
+//     if (!invoiceRef.value) return;
 
-    const printContent = invoiceRef.value.cloneNode(true) as HTMLElement;
-    const printContainer = document.createElement("div");
+//     html2pdf().from(invoiceRef.value).save('invoice.pdf');
+// };
 
-    printContainer.appendChild(printContent);
-    printContainer.style.position = "fixed";
-    printContainer.style.top = "0";
-    printContainer.style.left = "0";
-    printContainer.style.width = "100%";
-    printContainer.style.backgroundColor = "white";
-    printContainer.style.zIndex = "9999"; // Ensure it's on top
-    document.body.appendChild(printContainer);
+const printInvoice = async () => {
+    if (import.meta.server) return; // Prevents execution on the server
 
-    window.print();
+    console.log('shiiiiiiittttt')
 
-    // Remove the temporary container after printing
-    document.body.removeChild(printContainer);
-    openThanks.value = true
-    console.log("something", openThanks.value)
+    await nextTick(); // Ensures DOM updates are done before PDF generation
+
+    // @ts-expect-error bypasstypescript
+    const html2pdf = (await import("html2pdf.js")).default;
+
+    const element = document.getElementById("invoice");
+
+    const worker = html2pdf().from(element).save();
+    console.log(worker)
 };
+
 </script>
 
 <style scoped>
