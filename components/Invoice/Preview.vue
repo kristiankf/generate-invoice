@@ -4,7 +4,7 @@
             Here is a preview of how your invoice will look like
         </div>
 
-        <div ref="invoiceRef" id="invoice" class="invoice">
+        <div class="invoice">
 
             <!-- top -->
             <div class="">
@@ -182,6 +182,19 @@
             </div>
         </div>
 
+        <div ref="invoiceRef" id="invoice" class="invoice-alt">
+            <div class="">
+                <h1>This is the heading</h1>
+            </div>
+            <div class="">
+                <ul>
+                    <li>hi</li>
+                    <li>hello</li>
+                    <li>shit</li>
+                </ul>
+            </div>
+        </div>
+
         <div class="flex justify-center items-center my-5">
             <UButton size="xl" leading-icon="material-symbols:download-rounded" @click="printInvoice" color="neutral">
                 Download
@@ -223,6 +236,10 @@ const printInvoice = async () => {
 </script>
 
 <style scoped>
+.invoice-alt {
+    background: red;
+}
+
 .invoice {
     width: 100%;
     max-width: 793.7px;
