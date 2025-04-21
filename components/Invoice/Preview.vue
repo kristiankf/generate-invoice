@@ -222,10 +222,6 @@
 <script setup lang="ts">
 import dayjs from 'dayjs';
 
-// import html2pdf from 'html2pdf.js'
-
-// import html2pdf from "html2pdf"
-
 const formStore = useFormStore()
 const currency = formStore.form.invoiceDetails.currency
 
@@ -233,26 +229,87 @@ const currency = formStore.form.invoiceDetails.currency
 const invoiceRef = ref<HTMLElement | null>(null);
 const openThanks = ref(false)
 
-// const printInvoice = () => {
-//     if (!invoiceRef.value) return;
+const printInvoice = () => {
+    // installed and tried to use htmltocanvas and JSPDF but they didn't work due to oklch color type used by tailwind so I'm doing this manually
+    const section = document.getElementById("invoice")
+    if (!section) return
 
-//     html2pdf().from(invoiceRef.value).save('invoice.pdf');
-// };
+    const printWindow = window.open("", "", "width=800,height=600")
+    if (!printWindow) return
+    printWindow.document.open()
+    printWindow.document.write(`
+    <html>
+      <head>
+        <title>my_invoice</title>
+        <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 
-const printInvoice = async () => {
-    if (import.meta.server) return; // Prevents execution on the server
+<style>
+.invoice {
+    background-color: white;
+    color: black;
+}
 
-    console.log('shiiiiiiittttt')
+.text-color-darkblue {
+    color: rgb(0, 0, 92)
+}
 
-    await nextTick(); // Ensures DOM updates are done before PDF generation
+.backgroud-color-darkblue {
+    background-color: rgb(0, 0, 92)
+}
 
-    // @ts-expect-error bypasstypescript
-    const html2pdf = (await import("html2pdf.js")).default;
+.backgroud-color-lightblue {
+    background-color: rgb(228, 231, 244)
+}
 
-    const element = document.getElementById("invoice");
+.border-color-darkblue {
+    color: rgb(0, 0, 92)
+}
 
-    const worker = html2pdf().from(element).save();
-    console.log(worker)
+.border-color-gray {
+    color: rgb(229, 230, 232);
+}
+
+.text-color-white {
+    color: white
+}
+
+.backgroud-color-grey {
+    background-color: rgb(238, 239, 239);
+}
+
+.backgroud-color-white {
+    background-color: white;
+}
+
+.row-bg:nth-child(even) {
+    background-color: white;
+}
+
+.row-bg:nth-child(odd) {
+    background-color: rgb(229, 230, 232);
+}
+
+.text-color-black {
+    color: black !important;
+}
+</style>
+</head>
+
+<body class="p-4">
+        ${section.innerHTML}
+      </body>
+
+</html>
+`)
+
+    printWindow.document.close()
+
+    // Give time to render before printing
+    setTimeout(() => {
+        printWindow.focus()
+        printWindow.print()
+        printWindow.close()
+    }, 500) // 500ms usually enough
 };
 
 </script>
